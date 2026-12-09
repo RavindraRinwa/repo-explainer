@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --ink: #142030;
+  --muted: #5a6b7d;
+  --line: #d8dfe7;
+  --accent: #2457c5;
+  --accent-ink: #ffffff;
+  --code: #eef2f7;
+}
+.dark {
+  --bg: #0e1520;
+  --panel: #162131;
+  --ink: #e5ecf4;
+  --muted: #93a3b5;
+  --line: #263548;
+  --accent: #6f9fff;
+  --accent-ink: #0e1520;
+  --code: #0f1927;
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md border border-line bg-panel px-3 py-1.5 text-sm text-ink hover:border-accent disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-ink hover:opacity-90 disabled:opacity-50;
+  }
+}
+
+/* Markdown styling for chat answers, README and explanations */
+.md { @apply text-[0.9375rem] leading-relaxed; }
+.md > * + * { @apply mt-3; }
+.md h1, .md h2, .md h3 { @apply font-semibold; }
+.md h1 { @apply text-xl; }
+.md h2 { @apply text-lg; }
+.md h3 { @apply text-base; }
+.md ul { @apply list-disc pl-5 space-y-1; }
+.md ol { @apply list-decimal pl-5 space-y-1; }
+.md a { @apply text-accent underline; }
+.md blockquote { @apply border-l-2 border-line pl-3 text-muted; }
+.md table { @apply text-sm border-collapse; }
+.md th, .md td { @apply border border-line px-2 py-1; }
+.md img { @apply max-w-full; }
+.md .inline-code { @apply rounded bg-code px-1 py-0.5 font-mono text-[0.85em]; }
